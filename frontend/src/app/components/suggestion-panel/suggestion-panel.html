@@ -1,0 +1,73 @@
+<div class="suggestion-panel">
+  <div class="accordion-container">
+  @for (suggestion of suggestions; track suggestion.category) {
+      <div class="accordion-item" 
+           [class.has-errors]="suggestion.tips.length > 0"
+           [class.expanded]="isExpanded(suggestion.category)">
+        <button
+          class="accordion-header"
+          type="button"
+          (click)="toggleCategory(suggestion.category)"
+          [attr.aria-expanded]="isExpanded(suggestion.category)"
+        >
+          <div class="accordion-title-wrapper">
+            <div class="status-indicator">
+              @if (suggestion.tips.length > 0) {
+                <span class="error-badge">{{ suggestion.tips.length }}</span>
+              } @else {
+                <svg class="check-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                  <path d="M16.667 5L7.5 14.167 3.333 10" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              }
+            </div>
+            <span class="accordion-title">{{ suggestion.category }}</span>
+            @if (suggestion.tips.length > 0) {
+              <span class="error-count">({{ suggestion.tips.length }})</span>
+            }
+          </div>
+          <svg
+            class="accordion-icon"
+            [class.expanded]="isExpanded(suggestion.category)"
+            width="20"
+            height="20"
+            viewBox="0 0 20 20"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M5 7.5L10 12.5L15 7.5"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </button>
+        
+        @if (isExpanded(suggestion.category)) {
+          <div class="accordion-content" [class.has-errors]="suggestion.tips.length > 0">
+            @if (suggestion.tips.length > 0) {
+              <div class="error-header">
+                <span class="error-text">{{ suggestion.tips.length }} ERRORS</span>
+              </div>
+            }
+            <ul class="suggestion-list">
+              @for (tip of suggestion.tips; track tip) {
+                <li class="suggestion-item">
+                  <svg class="error-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <circle cx="10" cy="10" r="8" stroke="#ef4444" stroke-width="1.5"/>
+                    <path d="M10 6v4M10 14h.01" stroke="#ef4444" stroke-width="2" stroke-linecap="round"/>
+                  </svg>
+                  {{ tip }}
+                </li>
+              }
+            </ul>
+            @if (suggestion.tips.length > 0) {
+              <button class="fix-button">Fix my resume</button>
+            }
+          </div>
+        }
+      </div>
+    }
+  </div>
+</div>

@@ -1,0 +1,41 @@
+<div class="score-card-container">
+  <div class="score-card">
+    <svg class="score-progress" viewBox="0 0 200 200">
+      <!-- Background circle -->
+      <circle
+        cx="100"
+        cy="100"
+        r="85"
+        fill="none"
+        stroke="#e6eafe"
+        stroke-width="12"
+      />
+      <!-- Progress circle -->
+      <circle
+        class="progress-circle"
+        cx="100"
+        cy="100"
+        r="85"
+        fill="none"
+        stroke="url(#gradient)"
+        stroke-width="12"
+        stroke-linecap="round"
+        transform="rotate(-90 100 100)"
+  [style.stroke-dashoffset]="progressOffset"
+      />
+      <!-- Gradient definition -->
+      <defs>
+        <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" style="stop-color:#22c55e;stop-opacity:1" />
+          <stop offset="100%" style="stop-color:#16a34a;stop-opacity:1" />
+        </linearGradient>
+      </defs>
+    </svg>
+    <div class="score-content">
+      <div class="score-value">{{ score }}</div>
+      <div class="score-max">/{{ maxScore }}</div>
+      <div class="score-label">Resume Analysis Score</div>
+    </div>
+  </div>
+</div>
+

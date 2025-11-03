@@ -1,0 +1,84 @@
+<!-- Modern Card Layout Landing Page -->
+<div class="landing-page">
+  <div class="card-container">
+    <!-- Main Card Content -->
+    <div class="landing-container">
+    <!-- Left Section: Upload Interface -->
+    <div class="left-section">
+      <!-- Header -->
+      <div class="header-content">
+        <h1 class="main-title">Resume Analysis</h1>
+        <p class="description">
+          Our free Resume Checker scans for multiple criteria and delivers instant suggestions to boost your resume score—right from your desktop or mobile device.
+        </p>
+      </div>
+
+      <!-- Upload Box -->
+      <div class="upload-section">
+        @if (!isScanning()) {
+          <div 
+            class="upload-box"
+            [class.dragover]="isDragOver()"
+            (click)="fileInput.click()"
+            (dragover)="onDragOver($event)"
+            (dragleave)="onDragLeave($event)"
+            (drop)="onFileDrop($event)"
+          >
+            <div class="upload-content">
+              @if (!fileName()) {
+                <p class="upload-instruction">Drop to upload your resume or choose a file.</p>
+                <p class="upload-size">Max 5MB file size.</p>
+              } @else {
+                <p class="upload-success">File selected: {{ fileName() }}</p>
+              }
+            </div>
+            <input 
+              #fileInput 
+              type="file" 
+              accept="application/pdf"
+              (change)="onFileSelected($event)"
+              class="hidden-input"
+            />
+            @if (fileName() && !errorMsg()) {
+              <button 
+                class="check-button"
+                (click)="onUploadFile(); $event.stopPropagation()"
+              >
+                Check Your Score
+              </button>
+              <button 
+                class="check-button ai"
+                (click)="onUploadFileAI(); $event.stopPropagation()"
+                style="margin-left: 1rem; background: #1976d2; color: #fff;"
+              >
+                Analyze with AI
+              </button>
+            }
+          </div>
+        } @else {
+          <div class="scanning-box">
+            <p class="scanning-text">SCANNING YOUR FILE...</p>
+            <div class="progress-bar">
+              <div class="progress-fill" [style.width.%]="scanProgress()"></div>
+            </div>
+            <div class="engaging-message">
+              {{ engagingMessage() }}
+            </div>
+          </div>
+        }
+
+        <div class="file-types">
+          PDF files only
+        </div>
+
+        @if (errorMsg()) {
+          <div class="error-message">
+            {{ errorMsg() }}
+          </div>
+        }
+      </div>
+
+    </div>
+
+  </div>
+</div>

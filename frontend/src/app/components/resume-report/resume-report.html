@@ -1,0 +1,78 @@
+<!-- Report Page with Dark Blue Header -->
+<div class="report-page">
+  <!-- Dark Blue Header -->
+  <div class="report-header">
+    <h1 class="header-title">You're almost there! 🎉</h1>
+    <p class="header-subtitle">We'll help you enhance your resume and impress hiring managers.</p>
+  </div>
+
+  <!-- Main Content -->
+  <div class="report-container">
+    <!-- Score Card and Suggestions -->
+    <div class="main-content-column">
+      <div class="score-card-white">
+        <h2 class="score-title">Your Resume Check Score</h2>
+        
+        <div class="score-display">
+          <div class="score-gauge-wrapper">
+            @if (result) {
+              <app-score-card [score]="result.score"></app-score-card>
+            } @else {
+              <app-score-card></app-score-card>
+            }
+          </div>
+          <div class="score-text">
+            <span class="score-label"> {{ result?.label || 'N/A' }}</span>
+            <div class="strength-badge">RESUME STRENGTH</div>
+          </div>
+        </div>
+
+        <button class="fix-button">Fix my resume</button>
+        <a href="#" class="rescan-link">Upload & rescan</a>
+
+        <div class="divider"></div>
+
+        <!-- Missing Sections Card -->
+        @if (result?.missing_sections?.length > 0) {
+          <div class="missing-sections-card">
+            <div class="missing-icon">⚠️</div>
+            <div>
+              <h3 class="missing-title">Missing Sections</h3>
+              <ul class="missing-list">
+                @for (section of result.missing_sections; track section) {
+                  <li class="missing-item">{{ section }}</li>
+                }
+              </ul>
+            </div>
+          </div>
+        }
+
+        <!-- Overall Feedback Section -->
+        @if (result?.overall_feedback) {
+          <div class="overall-feedback-card">
+            <div class="feedback-icon">📝</div>
+            <div>
+              <h3 class="feedback-title">Overall Feedback</h3>
+              <p class="feedback-text">{{ result.overall_feedback }}</p>
+            </div>
+          </div>
+        }
+
+        <!-- Suggestions Overview Card -->
+        <div class="suggestions-overview">
+          <div class="bulb-icon">💡</div>
+          <div>
+            <h3 class="suggestions-title">Resume suggestions</h3>
+            <p class="suggestions-text">We reviewed your resume and suggest improving the following areas:</p>
+          </div>
+        </div>
+
+        <!-- Suggestions Panel -->
+        <div class="suggestions-panel-wrapper">
+          <app-suggestion-panel [suggestions]="result?.suggestions || []"></app-suggestion-panel>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
